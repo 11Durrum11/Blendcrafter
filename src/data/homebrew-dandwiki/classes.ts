@@ -34,6 +34,13 @@
  * in feature text (the Gun Mage precedent). No selectable
  * bonus-feat list is wired here; findings were reported to the
  * parent for src/lib/class-bonus-feats.ts.
+ *
+ * Addendum (2026-12-20): the Gunslinger base class was added at
+ * Shaun's order, fetched live from "Gunslinger (3.5e Class)".
+ * The page's Craft Ammo table prints its sonic row dealing
+ * electric damage and its electric row dealing sonic damage;
+ * recorded as printed. The page's example revolver is a weapon
+ * and is not folded into the class record.
  */
 import type { ClassDefinition, ClassLevelProgressionRow, FeatureDefinition } from "@/engine/types";
 
@@ -86,6 +93,9 @@ const mf = makeFeat(MAD_ALCHEMIST, MAD_ALCHEMIST_URL);
 const cf = makeFeat(BATTLE_CHEMIST, BATTLE_CHEMIST_URL);
 const gf = makeFeat(GADGETEER, GADGETEER_URL);
 const nf = makeFeat(NIGHT_DOCTOR, NIGHT_DOCTOR_URL);
+const GUNSLINGER = "D&D Wiki — Gunslinger (3.5e Class)";
+const GUNSLINGER_URL = "https://www.dandwiki.com/wiki/Gunslinger_(3.5e_Class)";
+const gunf = makeFeat(GUNSLINGER, GUNSLINGER_URL);
 
 const CLASSES_PART_1: ClassDefinition[] = [
   {
@@ -243,6 +253,37 @@ const CLASSES_PART_2: ClassDefinition[] = [
       nf("Superior Synthesize Drugs", "At 9th level the basic drugs' effects are doubled again and their variable effects gain another +1 die. New drugs: Doc's Special, Choker, and Time-bomb. Superior drugs need a Craft (Alchemy) check (DC 20), have a market value of 300 gp, and can be made in batches of 3 per day.", 9),
       nf("God Given Talent", "At 10th level the night doctor gains the Sage feat, even if he does not meet its prerequisites (a fixed grant, not a selectable list).", 10, "feat"),
       nf("Beyond 10th Level", "The page's higher-level features, beyond this app's 1–10 progression rows: Devil in Disguise (11th), Reaper Syndrome (12th), Red Death Suit (13th), Devils Double (14th), Euthanize (15th), Mass Producer and Anatomy Style Combatant (16th), Advanced Procedures (17th), a bonus feat at 18th (any combat feat), Blast Syringe (19th), and World Geneticist, Vile Syringe, and Plague Eater (20th).", 11),
+    ].map((x) => x as FeatureDefinition),
+  },
+  {
+    id: "gunslinger",
+    name: "Gunslinger",
+    ruleset: "homebrew",
+    source: GUNSLINGER,
+    sourceUrl: GUNSLINGER_URL,
+    hitDie: "d8",
+    skillPointsPerLevel: 6,
+    babProgression: "three-quarter",
+    goodSaves: ["ref"],
+    progression: rows(THREE_QUARTER, POOR, GOOD, POOR),
+    classSkills: [
+      "Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script",
+      "Diplomacy", "Disable Device", "Escape Artist", "Gather Information", "Hide",
+      "Intimidate", "Jump", "Knowledge (local)", "Listen", "Move Silently", "Open Lock",
+      "Profession", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Swim", "Tumble",
+      "Use Magic Device", "Use Rope",
+    ],
+    features: [
+      gunf("Gunslinger Basics", "Alignment: any. A tactical shooter who blends stealth and ranged attacks — bounty hunter, bodyguard, mercenary work. Dexterity is the key ability; Intelligence drives his tactical features and ammunition crafting. Weapon and armor proficiencies: all simple weapons and all firearms; light armor, but not shields. Starting gold: 2d4 × 10 gp. Starting age: moderate. Starting package: two revolvers and a dagger; studded leather, backpack, bedroll, waterskin, flint and steel, 3 torches, sewing needle, fishhook, belt pouch, sack, traveler's outfit, and an ammunition pouch (the package lists its own gold as 3d4 gp).", undefined),
+      gunf("Sneak Shot (Ex)", "When the gunslinger catches an opponent unable to defend himself effectively — the target is denied a Dexterity bonus to AC (whether or not it has one), or the gunslinger flanks the target — the attack deals extra damage: 1d6 at 1st level, +1d6 every two levels after (2d6 at 3rd, 3d6 at 5th, 4d6 at 7th, 5d6 at 9th, rising to +10d6 at 19th). The extra damage is not multiplied on a critical hit. Only living creatures with discernible anatomies can be sneak shot — undead, constructs, oozes, plants, incorporeal creatures, and anything immune to critical hits are not vulnerable. He must be able to see the target well enough to pick out a vital spot and reach it, and cannot sneak shot a creature with concealment.", 1, "special-attack"),
+      gunf("Craft Ammo (Ex)", "At 1st level, a gunslinger with ranks in Craft (Gun) or Profession (Gunsmith) can craft special ammunition for firearms: 6 bullets of any one type per hour of work, against a Craft check DC set by the type; failure loses all the crafting materials. Types: fire or cold (1st level, DC 12, +1d6 fire or cold damage; 1 flask of alchemist's fire or 1 coldstone); holy or unholy water capsule bullets, carrying aligned water, powdered silver, garlic, or the like (2nd, DC 15, +1d4 holy or unholy damage; 1 flask of holy or unholy water); sonic (3rd, DC 18, +1d6 electric damage as printed; 1 thunderstone); electric (5th, DC 21, +1d6 sonic damage as printed; 1 oz. acid); acid (8th, DC 24, +1d6 acid damage; 1 flask of the chosen acid); armor piercing (11th, DC 27, negates armor and natural armor bonuses; adamantine). The page also names poisoned bullets among the types, with no table row for them. Embedded bullets: a bullet lodged in the body by a successful shot imposes a −1 penalty on the victim's attacks and a −1 penalty to its dodge bonus to AC (more embedded bullets do not increase the penalties); removing a bullet takes a full-round action and a Heal check (DC 15) for each bullet, or the victim takes 1d6 damage; up to 5 bullets can be removed in one full round.", 1),
+      gunf("Uncanny Dodge (Ex)", "At 2nd level, the gunslinger retains his Dexterity bonus to AC (if any) even if caught flat-footed or struck by an invisible attacker. He still loses his Dexterity bonus to AC if immobilized.", 2),
+      gunf("Flanking Fire (Ex)", "At 2nd level, the gunslinger's ranged attacks count as melee attacks for the purposes of determining and awarding flanking bonuses.", 2),
+      gunf("Improved Precision (Ex)", "Ranged attacks normally count as sneak attacks only within 30 feet. At 3rd level the gunslinger's deadly accuracy extends the sneak shot range to 45 feet, rising to 60 feet at 6th level, 75 feet at 9th, 90 feet at 12th, 105 feet at 15th, and 120 feet at 18th. He cannot strike with deadly accuracy from beyond that range using firearms. Sneak attack granted by multiclassing can be applied to firearm shots with this improved range.", 3),
+      gunf("Tactical Shot (Ex)", "At 4th level, the gunslinger adds his Intelligence modifier (if any) as a bonus on attack and damage rolls — cunning analysis behind pinpoint shots.", 4),
+      gunf("Tactical Reposition (Ex)", "At 8th level, after making his first attack, the gunslinger can use a portion of his move action to reposition himself, take cover, and fire again; the shot after repositioning can apply sneak attack if the target fails a Spot check against his Hide check, and if he is proficient with two-weapon fighting both shots can apply sneak attack damage. He must not have taken a movement action before the first attack, must have at least 10 feet of movement available, and must move at least 10 feet to reposition. At 16th level he can do the same with the remaining portion of his move action after a third attack, and that attack also deals sneak attack damage.", 8),
+      gunf("Improved Uncanny Dodge (Ex)", "At 10th level, the gunslinger can no longer be flanked.", 10),
+      gunf("Beyond 10th Level", "The page's higher-level features, beyond this app's 1–10 progression rows: Sneak Shot rising to +10d6 at 19th level and Improved Precision to 120 feet at 18th (see those features); Craft Ammo's armor piercing bullets at 11th; Pursuit Shot (12th) — attacks of opportunity with his ranged weapon against creatures that attempt to move outside 30 feet from him; Covering Fire (14th) — attacks of opportunity with his ranged weapon against creatures that enter within 30 feet of him, and he can add his sneak attack damage; Tactical Reposition's third-attack use at 16th; Disarming Shot (20th) — a ranged disarm attempt against an opponent within the first range increment of his ranged weapon, following the normal disarm steps; it provokes an attack of opportunity as a regular disarm attempt unless he has the Improved Disarm feat.", 11),
     ].map((x) => x as FeatureDefinition),
   },
 ];
