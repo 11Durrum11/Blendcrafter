@@ -641,6 +641,7 @@ import { RULES_COMPENDIUM_TOPICS } from "./rules-compendium/topics";
 import { RULES_COMPENDIUM_TOPICS_PART2 } from "./rules-compendium/topics-part2";
 import type { RulesCompendiumTopic } from "./rules-compendium/topics";
 import { DANDWIKI_CLASSES } from "./homebrew-dandwiki/classes";
+import { DANDWIKI_PRESTIGE_CLASSES } from "./homebrew-dandwiki/prestige-classes";
 import { DANDWIKI_RACES } from "./homebrew-dandwiki/races";
 import { DANDWIKI_TEMPLATES } from "./homebrew-dandwiki/templates";
 import { DANDWIKI_EQUIPMENT } from "./homebrew-dandwiki/equipment";
@@ -1128,6 +1129,7 @@ export const ALL_PRESTIGE_CLASSES: PrestigeClassDefinition[] = dedupeById([
   ...MONSTERNOMICON_PRESTIGE_CLASSES,
   ...MONSTERNOMICON_MN1_PRESTIGE_CLASSES,
   ...LIBER_MECHANIKA_PRESTIGE_CLASSES,
+  ...DANDWIKI_PRESTIGE_CLASSES,
   ...FIVE_FINGERS_PRESTIGE_CLASSES,
   ...CORE_AUDIT_PRESTIGE_CLASSES,
   ...HEROES_OF_HORROR_PRESTIGE_CLASSES,
